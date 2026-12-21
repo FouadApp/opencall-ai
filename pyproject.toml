@@ -1,0 +1,47 @@
+[tool.poetry]
+name = "opencall-ai"
+version = "0.1.0"
+description = "Open-source multi-channel AI agent platform"
+authors = ["OpenCall AI Contributors"]
+license = "Apache-2.0"
+readme = "README.md"
+packages = [
+  { include = "opencall_api", from = "apps/api/src" },
+  { include = "opencall_runtime", from = "packages/agent-runtime/src" }
+]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+fastapi = "^0.115.12"
+uvicorn = {extras = ["standard"], version = "^0.34.2"}
+pydantic = "^2.11.4"
+pydantic-ai = "^1.0.0"
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.40"}
+asyncpg = "^0.30.0"
+redis = "^5.2.1"
+alembic = "^1.15.2"
+pydantic-settings = "^2.9.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.5"
+pytest-asyncio = "^0.26.0"
+httpx = "^0.28.1"
+ruff = "^0.11.8"
+mypy = "^1.15.0"
+pre-commit = "^4.2.0"
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests", "packages/agent-runtime/tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "apps/api/src:packages/agent-runtime/src"
